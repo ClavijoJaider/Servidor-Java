@@ -17,7 +17,8 @@ public class CuentaAhorros {
     }
 
     public CuentaAhorros(int numeroCuenta, String titular, double saldo,
-                         double tasaInteres, LocalDateTime fechaApertura) {
+                         double tasaInteres, LocalDateTime fechaApertura)
+    {
         if (numeroCuenta < 0) {
             throw new IllegalArgumentException("El número de cuenta no puede ser negativo");
         }

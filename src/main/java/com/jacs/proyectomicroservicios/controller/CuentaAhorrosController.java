@@ -84,7 +84,8 @@ public class CuentaAhorrosController {
     // PUT /cuentas/{numero}  → Actualizar
     @PutMapping("/{numero}")
     public ResponseEntity<?> actualizar(@PathVariable int numero,
-                                        @RequestBody CuentaAhorros datos) {
+                                        @RequestBody CuentaAhorros datos)
+    {
         try {
             CuentaAhorros actualizada = service.actualizar(numero, datos);
             return ResponseEntity.ok(actualizada);
