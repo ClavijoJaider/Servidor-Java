@@ -1,5 +1,6 @@
 package com.jacs.proyectomicroservicios.model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
 import java.time.LocalDateTime;
 
@@ -10,6 +11,7 @@ public class CuentaAhorros {
     private String titular;
     private double saldo;
     private String estado;
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime fechaApertura;
     private double tasaInteres;
 

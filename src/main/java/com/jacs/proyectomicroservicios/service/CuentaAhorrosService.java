@@ -9,43 +9,43 @@ import java.util.stream.Collectors;
 @Service
 public class CuentaAhorrosService {
 
-    private final Map<Integer, CuentaAhorros> cuentas = new HashMap<>();
+    private final List<CuentaAhorros> cuentas = new ArrayList<>();
 
-    public void agregar(CuentaAhorros cuenta)
-    {
+    public void agregar(CuentaAhorros cuenta) {
         if (cuenta == null) {
             throw new IllegalArgumentException("La cuenta no puede ser nula");
         }
-        if (cuentas.containsKey(cuenta.getNumeroCuenta())) {
+        boolean existe = cuentas.stream()
+                .anyMatch(c -> c.getNumeroCuenta() == cuenta.getNumeroCuenta());
+        if (existe) {
             throw new IllegalArgumentException("Ya existe una cuenta con el número: " + cuenta.getNumeroCuenta());
         }
         cuenta.setEstado("Activo");
-        cuentas.put(cuenta.getNumeroCuenta(), cuenta);
+        cuentas.add(cuenta);
     }
 
     public CuentaAhorros buscarPorNumero(int numeroCuenta) {
-        CuentaAhorros c = cuentas.get(numeroCuenta);
-        if (c == null) {
-            throw new NoSuchElementException("Cuenta no encontrada: " + numeroCuenta);
-        }
-        return c;
+        return cuentas.stream()
+                .filter(c -> c.getNumeroCuenta() == numeroCuenta)
+                .findFirst()
+                .orElseThrow(() -> new NoSuchElementException("Cuenta no encontrada: " + numeroCuenta));
     }
 
     public List<CuentaAhorros> buscarPorTitular(String titular) {
-        return cuentas.values().stream()
+        return cuentas.stream()
                 .filter(c -> c.getTitular().toLowerCase().contains(titular.toLowerCase()))
                 .sorted(Comparator.comparingInt(CuentaAhorros::getNumeroCuenta))
                 .collect(Collectors.toList());
     }
 
     public List<CuentaAhorros> listar() {
-        return cuentas.values().stream()
+        return cuentas.stream()
                 .sorted(Comparator.comparingInt(CuentaAhorros::getNumeroCuenta))
                 .collect(Collectors.toList());
     }
 
     public List<CuentaAhorros> listarConFiltro(String titular, String estado) {
-        return cuentas.values().stream()
+        return cuentas.stream()
                 .filter(c -> titular == null || titular.isBlank()
                         || c.getTitular().toLowerCase().contains(titular.toLowerCase()))
                 .filter(c -> estado == null || estado.isBlank()
